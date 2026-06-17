@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Estudiante de la Unidad Educativa \"Luz del Pacífico\"",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "shift": { "type": "string", "enum": ["Matutina", "Vespertina", "Nocturna"] },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["Activo", "Inactivo"] },
+        "createdAt": { "type": "string" },
+        "representative": { "type": "string" },
+        "representativeId": { "type": "string" },
+        "parallel": { "type": "string" },
+        "email": { "type": "string" },
+        "gender": { "type": "string" },
+        "parametros": { "type": "string" },
+        "urlDoGet": { "type": "string" },
+        "urlQR": { "type": "string" }
+      },
+      "required": ["id", "name", "grade", "shift", "status", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Registro de asistencia del estudiante",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Presente", "Atraso", "Falta", "Justificado"] },
+        "notes": { "type": "string" },
+        "exitTimestamp": { "type": "string" }
+      },
+      "required": ["id", "studentId", "timestamp", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Colección de estudiantes de la escuela"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Colección de registros de asistencia de los estudiantes"
+    }
+  }
+}

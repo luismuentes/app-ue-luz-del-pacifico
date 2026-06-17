@@ -1,0 +1,10 @@
+{
+  "name": "Asistencia de la Unidad Educativa Luz del Pacífico",
+  "description": "Sistema de registro de asistencia estudiantil mediante códigos QR para la Unidad Educativa Luz del Pacífico de Jaramijó, Ecuador.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

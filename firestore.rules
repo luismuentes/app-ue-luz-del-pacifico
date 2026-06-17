@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper to validate incoming student schema
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'name', 'grade', 'shift', 'status', 'createdAt'])
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 256
+        && data.grade is string && data.grade.size() <= 128
+        && data.shift is string && (data.shift == 'Matutina' || data.shift == 'Vespertina' || data.shift == 'Nocturna')
+        && data.status is string && (data.status == 'Activo' || data.status == 'Inactivo')
+        && data.createdAt is string && data.createdAt.size() <= 128;
+    }
+
+    // Helper to validate incoming attendance schema
+    function isValidAttendance(data) {
+      return data.keys().hasAll(['id', 'studentId', 'timestamp', 'date', 'status'])
+        && data.id is string && data.id.size() <= 128
+        && data.studentId is string && data.studentId.size() <= 128
+        && data.timestamp is string && data.timestamp.size() <= 128
+        && data.date is string && data.date.size() <= 128 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.status is string && (data.status == 'Presente' || data.status == 'Atraso' || data.status == 'Falta' || data.status == 'Justificado');
+    }
+
+    match /students/{studentId} {
+      allow read, delete: if true;
+      allow create, update: if isValidId(studentId) && isValidStudent(request.resource.data);
+    }
+
+    match /attendance/{attendanceId} {
+      allow read, delete: if true;
+      allow create, update: if isValidId(attendanceId) && isValidAttendance(request.resource.data);
+    }
+  }
+}
